@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AQVIORA | Premium Custom Branded Water</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg-deep:#060d1a;--bg-primary:#0a1628;--bg-secondary:#0d1f35;--accent:#00b8d4;--accent-bright:#00e5ff;--accent-light:#4dd0e1;--premium:#b2ebf2;--gold:#d4a853;--gold-light:#f0d78c;--text-primary:#e8edf2;--text-secondary:#a0b8cc;--text-muted:#6a8299;--glass:rgba(255,255,255,0.04);--glass-hover:rgba(255,255,255,0.08);--border-subtle:rgba(255,255,255,0.06);--border-medium:rgba(255,255,255,0.12);--border-glow:rgba(0,184,212,0.3);--shadow-sm:0 4px 16px rgba(0,0,0,0.3);--shadow-md:0 8px 32px rgba(0,0,0,0.4);--shadow-lg:0 16px 48px rgba(0,0,0,0.5);--shadow-glow:0 0 40px rgba(0,184,212,0.2);--shadow-gold:0 0 30px rgba(212,168,83,0.25);--radius-oval:100px;--radius-lg:60px;--radius-md:40px;--radius-sm:30px;--transition-fast:0.2s cubic-bezier(0.4,0,0.2,1);--transition-smooth:0.4s cubic-bezier(0.4,0,0.2,1);--transition-bounce:0.5s cubic-bezier(0.34,1.56,0.64,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-deep);font-size:16px}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-deep)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--accent-light));border-radius:10px}
+body{font-family:'Montserrat',sans-serif;background:var(--bg-deep);color:var(--text-primary);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+#particlesCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+#preloader{position:fixed;inset:0;background:var(--bg-deep);z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity 0.8s ease,visibility 0.8s ease}
+#preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-content{text-align:center}
+.water-drop{width:70px;height:70px;margin:0 auto 25px;position:relative;animation:dropBounce 1.5s ease-in-out infinite}
+.water-drop::before{content:'';position:absolute;width:35px;height:35px;background:var(--accent);border-radius:50% 0 50% 50%;transform:rotate(45deg);left:50%;top:50%;margin-left:-17px;margin-top:-17px;box-shadow:0 0 30px rgba(0,184,212,0.6)}
+@keyframes dropBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.preloader-logo{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;letter-spacing:7px;background:linear-gradient(180deg,#ffffff 0%,#b2ebf2 40%,#4dd0e1 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:preloaderPulse 2s ease-in-out infinite}
+@keyframes preloaderPulse{0%,100%{opacity:0.6}50%{opacity:1}}
+.preloader-tagline{font-size:9px;letter-spacing:4px;color:var(--premium);margin-top:8px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,13,26,0.88);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid var(--border-subtle);transition:all 0.4s ease}
+nav.scrolled{box-shadow:0 10px 40px rgba(0,0,0,0.5);border-bottom-color:var(--border-glow);background:rgba(6,13,26,0.96)}
+.nav-container{max-width:1400px;margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;align-items:center;height:80px}
+.nav-logo{cursor:pointer;display:flex;align-items:center;gap:12px;transition:transform 0.3s ease}
+.nav-logo:hover{transform:scale(1.04)}
+.nav-logo-icon{width:42px;height:42px;border-radius:50%;border:2px solid var(--border-glow);box-shadow:0 0 20px rgba(0,184,212,0.3);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1628,#0d1f35,#0a1628);position:relative;overflow:hidden}
+.nav-logo-icon::after{content:'';position:absolute;width:100%;height:100%;background:radial-gradient(circle,rgba(0,184,212,0.2),transparent 70%);animation:iconShine 3s ease-in-out infinite}
+@keyframes iconShine{0%,100%{opacity:0.3}50%{opacity:0.8}}
+.nav-logo-icon .nav-letter-a{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;color:#4dd0e1;text-shadow:0 0 12px rgba(0,184,212,0.6);position:relative;z-index:1}
+.nav-logo-text{display:flex;flex-direction:column}
+.nav-logo-main{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;letter-spacing:4px;background:linear-gradient(135deg,#fff,#b2ebf2,#4dd0e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-logo-sub{font-size:6px;letter-spacing:3px;color:var(--premium)}
+.nav-links{display:flex;gap:4px;align-items:center;list-style:none}
+.nav-link{color:var(--text-secondary);text-decoration:none;font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:9px 15px;border-radius:50px;cursor:pointer;transition:all 0.3s ease;white-space:nowrap;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--accent);transition:width 0.3s ease;border-radius:1px}
+.nav-link:hover{color:#fff;background:var(--glass-hover)}
+.nav-link:hover::after{width:55%}
+.nav-link.active-link{color:var(--accent-bright)}
+.nav-link.active-link::after{width:55%}
+.nav-cta{background:linear-gradient(135deg,var(--accent),#0097a7);color:#fff!important;padding:9px 20px!important;font-weight:600;letter-spacing:1px;box-shadow:0 0 20px rgba(0,184,212,0.25);animation:ctaGlow 2s ease-in-out infinite}
+@keyframes ctaGlow{0%,100%{box-shadow:0 0 20px rgba(0,184,212,0.25)}50%{box-shadow:0 0 35px rgba(0,184,212,0.5)}}
+.nav-spin-btn{background:linear-gradient(135deg,var(--gold),#b8963c);color:#1a1a1a!important;padding:9px 18px!important;font-weight:600;letter-spacing:1px;box-shadow:0 0 20px rgba(212,168,83,0.3);animation:gentleGlow 3s ease-in-out infinite}
+@keyframes gentleGlow{0%,100%{box-shadow:0 0 20px rgba(212,168,83,0.3)}50%{box-shadow:0 0 40px rgba(212,168,83,0.6)}}
+.mobile-menu-btn{display:none;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%}
+.mobile-menu{display:none;position:fixed;top:80px;left:0;right:0;background:rgba(6,13,26,0.98);backdrop-filter:blur(30px);padding:20px;border-bottom:1px solid var(--border-medium);z-index:999;flex-direction:column;gap:4px}
+.mobile-menu.active{display:flex}
+.mobile-menu a{display:block;padding:14px 20px;color:var(--text-secondary);text-decoration:none;cursor:pointer;font-size:14px;letter-spacing:2px;text-transform:uppercase;border-radius:40px;transition:all var(--transition-fast)}
+.mobile-menu a:hover{background:var(--glass-hover);color:#fff}
+
+.page{display:none;animation:pageReveal 0.6s ease;position:relative;z-index:1}
+.page.active{display:block}
+@keyframes pageReveal{from{opacity:0;transform:translateY(25px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:80px}
+.hero-content{position:relative;z-index:5;text-align:center;padding:40px;display:flex;flex-direction:column;align-items:center}
+.hero-badge{display:inline-block;padding:10px 28px;border:1px solid var(--border-glow);border-radius:50px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--premium);margin-bottom:30px;animation:badgePulse 2s ease-in-out infinite;backdrop-filter:blur(10px);background:rgba(0,184,212,0.08)}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 20px rgba(0,184,212,0.1)}50%{box-shadow:0 0 40px rgba(0,184,212,0.3)}}
+
+.floating-bottles-container{position:relative;z-index:5;display:flex!important;align-items:center;justify-content:center;gap:25px;margin-bottom:30px;width:100%;max-width:550px;visibility:visible!important;opacity:1!important}
+.floating-bottle-wrapper{position:relative;animation:floatBottle 6s ease-in-out infinite;filter:drop-shadow(0 15px 30px rgba(0,184,212,0.4));transition:all 0.3s ease;flex-shrink:0;display:block!important;visibility:visible!important;opacity:1!important;cursor:pointer}
+.floating-bottle-wrapper.left{animation-delay:0s;z-index:2}
+.floating-bottle-wrapper.right{animation-delay:-3s;z-index:2}
+@keyframes floatBottle{0%,100%{transform:translateY(0px) rotate(-2deg)}25%{transform:translateY(-20px) rotate(0deg)}50%{transform:translateY(-12px) rotate(2deg)}75%{transform:translateY(-24px) rotate(-1deg)}}
+.floating-bottle{width:85px;height:230px;position:relative;transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.floating-bottle-wrapper:hover .floating-bottle{transform:scale(1.12) translateY(-18px);filter:drop-shadow(0 35px 55px rgba(0,229,255,0.6))}
+.floating-bottle-cap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:22px;background:linear-gradient(180deg,#4dd0e1,#00838f);border-radius:8px 8px 0 0;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.floating-bottle-body{position:absolute;top:22px;left:7px;right:7px;bottom:0;border:2px solid rgba(255,255,255,0.3);border-radius:44px 44px 14px 14px;overflow:visible;background:linear-gradient(180deg,rgba(255,255,255,0.1),rgba(10,22,40,0.85));box-shadow:inset 0 0 30px rgba(0,184,212,0.15),0 10px 30px rgba(0,0,0,0.4)}
+.floating-bottle-water{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(180deg,rgba(0,229,255,0.15) 0%,rgba(0,184,212,0.3) 50%,rgba(0,151,167,0.4) 100%);animation:waterShimmer 3s ease-in-out infinite;border-radius:0 0 12px 12px}
+@keyframes waterShimmer{0%,100%{opacity:0.7}50%{opacity:1}}
+.floating-bottle-label{position:absolute;top:22%;left:5%;right:5%;height:44%;background:rgba(10,22,40,0.95);border:1px solid rgba(178,235,242,0.4);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;gap:2px;box-shadow:0 4px 20px rgba(0,0,0,0.5);padding:4px 3px;overflow:hidden}
+.floating-bottle-logo-circle{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(0,184,212,0.5);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1628,#0d1f35,#0a1628);box-shadow:0 0 12px rgba(0,184,212,0.3);margin-bottom:1px}
+.floating-bottle-logo-circle .bottle-letter-a{font-family:'Playfair Display',serif;font-weight:900;font-size:14px;color:#4dd0e1;text-shadow:0 0 8px rgba(0,184,212,0.5);line-height:1}
+.floating-bottle-brand{font-family:'Cormorant Garamond',serif;font-size:8px;font-weight:700;color:#fff;letter-spacing:1px;text-align:center;line-height:1.2;width:100%}
+.floating-bottle-tagline1{font-size:4px;color:#b2ebf2;letter-spacing:0.5px;text-align:center;line-height:1.2;width:100%}
+.floating-bottle-tagline2{font-size:4px;color:#f0d78c;letter-spacing:0.5px;text-align:center;line-height:1.2;width:100%}
+.floating-bottle-tags{display:flex;gap:2px;margin-top:1px}
+.floating-bottle-tag{font-size:3.5px;color:#6a8299;padding:1px 3px;border:0.5px solid rgba(178,235,242,0.25);border-radius:4px}
+.floating-bottle-shine{position:absolute;top:14%;left:12%;width:10px;height:38%;background:linear-gradient(180deg,rgba(255,255,255,0.3) 0%,rgba(255,255,255,0.08) 50%,rgba(255,255,255,0) 100%);border-radius:8px;z-index:5;animation:shineMove 4s ease-in-out infinite}
+@keyframes shineMove{0%,100%{opacity:0.4;left:12%}50%{opacity:0.8;left:18%}}
+.floating-bottle-bottom-a{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;z-index:5;border:2px solid rgba(255,255,255,0.5);box-shadow:0 0 15px rgba(0,184,212,0.5);background:linear-gradient(135deg,#0a1628,#0d1f35,#0a1628);display:flex;align-items:center;justify-content:center}
+.floating-bottle-bottom-a .bottle-a-small{font-family:'Playfair Display',serif;font-weight:900;font-size:14px;color:#4dd0e1;text-shadow:0 0 10px rgba(0,184,212,0.6);line-height:1}
+
+.hero-logo-container{display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:30px 50px;background:rgba(10,22,40,0.75);border:1px solid rgba(178,235,242,0.2);border-radius:80px;backdrop-filter:blur(25px);box-shadow:0 0 80px rgba(0,184,212,0.15),0 0 150px rgba(0,184,212,0.05),inset 0 0 40px rgba(0,184,212,0.05);margin-bottom:40px;animation:logoFloat 4s ease-in-out infinite;position:relative;z-index:3}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-logo-circle{width:70px;height:70px;border-radius:50%;border:3px solid var(--border-glow);box-shadow:0 0 40px rgba(0,184,212,0.4),0 0 80px rgba(0,184,212,0.2);margin-bottom:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1628,#0d1f35,#0a1628);position:relative;overflow:hidden}
+.hero-logo-circle::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(0,184,212,0.25) 0%,transparent 60%);z-index:1;pointer-events:none}
+.hero-logo-circle .hero-letter-a{font-family:'Playfair Display',serif;font-weight:900;font-size:44px;color:#4dd0e1;text-shadow:0 0 30px rgba(0,184,212,0.8),0 0 60px rgba(0,229,255,0.5);z-index:2;line-height:1;animation:logoGlowText 3s ease-in-out infinite}
+@keyframes logoGlowText{0%,100%{text-shadow:0 0 25px rgba(0,184,212,0.7),0 0 50px rgba(0,229,255,0.4)}50%{text-shadow:0 0 45px rgba(0,229,255,1),0 0 80px rgba(0,184,212,0.7)}}
+.hero-logo-text{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;letter-spacing:8px;background:linear-gradient(180deg,#ffffff 0%,#b2ebf2 35%,#4dd0e1 65%,#00b8d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(0,184,212,0.5))}
+.hero-logo-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-light),transparent)}
+.hero-logo-tagline{font-size:10px;letter-spacing:4px;color:var(--gold-light);text-transform:uppercase}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;background:linear-gradient(180deg,#ffffff 0%,#b2ebf2 40%,#00b8d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;line-height:1.05;animation:fadeInUp 1.2s ease;letter-spacing:3px;filter:drop-shadow(0 0 50px rgba(0,184,212,0.3))}
+.hero-subtitle{font-size:clamp(0.9rem,1.5vw,1.1rem);color:var(--text-secondary);margin-bottom:35px;letter-spacing:5px;font-weight:300;animation:fadeInUp 1.2s ease 0.2s both}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1.2s ease 0.4s both}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+.btn{display:inline-block;padding:15px 32px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.4s ease;text-decoration:none;position:relative;overflow:hidden;border:none;white-space:nowrap}
+.btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,0.2);transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}
+.btn:hover::before{width:300px;height:300px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#00838f);color:#fff;box-shadow:0 8px 30px rgba(0,184,212,0.35)}
+.btn-primary:hover{box-shadow:0 12px 40px rgba(0,184,212,0.6);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.3)}
+.btn-outline:hover{border-color:var(--accent-light);background:rgba(0,184,212,0.1);transform:translateY(-3px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#b8963c);color:#1a1a1a;border:none;box-shadow:0 8px 30px rgba(212,168,83,0.35);animation:gentleGlow 3s ease-in-out infinite}
+
+section{padding:100px 30px;position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:70px}
+.section-badge{display:inline-block;padding:6px 22px;border:1px solid var(--border-glow);border-radius:50px;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--premium);margin-bottom:20px;background:rgba(0,184,212,0.06);animation:badgePulse 3s ease-in-out infinite}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;margin-bottom:16px;letter-spacing:1px}
+.section-title span{background:linear-gradient(135deg,var(--premium),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-subtitle{color:var(--text-muted);font-size:1rem;max-width:600px;margin:0 auto;font-weight:300;letter-spacing:1px}
+
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.product-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-oval);padding:45px 35px;transition:all 0.4s ease;position:relative;overflow:hidden;cursor:pointer;backdrop-filter:blur(10px);text-align:center}
+.product-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);transition:left 0.6s ease}
+.product-card:hover::before{left:100%}
+.product-card:hover{transform:translateY(-8px);border-color:var(--border-glow);box-shadow:0 20px 60px rgba(0,184,212,0.2);background:rgba(255,255,255,0.06)}
+.product-card-image{width:100%;height:180px;border-radius:80px;overflow:hidden;margin-bottom:20px;border:1px solid rgba(255,255,255,0.1);position:relative}
+.product-card-image::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(6,13,26,0.4) 100%)}
+.product-card-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s ease}
+.product-card:hover .product-card-image img{transform:scale(1.06)}
+.product-card-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin-bottom:8px;color:#fff}
+.product-card-desc{color:var(--text-muted);font-size:13px;margin-bottom:14px;line-height:1.6}
+.product-card-features{list-style:none;margin-bottom:18px;text-align:left;padding-left:20px}
+.product-card-features li{color:var(--text-secondary);font-size:12px;padding:5px 0 5px 20px;position:relative}
+.product-card-features li::before{content:'◆';position:absolute;left:0;color:var(--accent);font-size:8px;top:7px}
+.product-card-price{font-family:'Playfair Display',serif;font-size:26px;color:var(--premium);font-weight:700;margin-bottom:18px}
+.product-card-btn{width:100%;padding:14px;background:transparent;border:1.5px solid rgba(255,255,255,0.2);color:#fff;border-radius:50px;cursor:pointer;font-weight:500;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:all 0.3s ease}
+.product-card-btn:hover{border-color:var(--accent);background:rgba(0,184,212,0.15);color:var(--accent-bright)}
+
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.feature-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-oval);padding:40px 30px;text-align:center;transition:all 0.4s ease;backdrop-filter:blur(10px)}
+.feature-card:hover{border-color:var(--border-glow);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,184,212,0.2)}
+.feature-icon{font-size:45px;margin-bottom:18px;display:block;animation:iconBounce 3s ease-in-out infinite}
+@keyframes iconBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.feature-card-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin-bottom:10px;color:#fff}
+.feature-card-desc{color:var(--text-muted);font-size:13px;line-height:1.6}
+
+.customizer-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:900px){.customizer-grid{grid-template-columns:1fr}}
+.bottle-preview-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-oval);padding:60px 40px;display:flex;align-items:center;justify-content:center;min-height:500px;position:relative;overflow:hidden;box-shadow:var(--shadow-glow);backdrop-filter:blur(10px)}
+.customizer-bottle{position:relative;z-index:2;width:110px;height:320px}
+.customizer-cap{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:44px;height:22px;background:linear-gradient(180deg,#4dd0e1,#00838f);border-radius:8px 8px 0 0;z-index:4;box-shadow:0 2px 10px rgba(0,0,0,0.3);transition:all 0.5s ease}
+.customizer-bottle-body{position:absolute;inset:27px 16px 0 16px;border:2px solid rgba(255,255,255,0.25);border-radius:48px 48px 14px 14px;overflow:visible;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(10,22,40,0.7));box-shadow:inset 0 0 30px rgba(0,184,212,0.08)}
+.customizer-water{position:absolute;bottom:0;left:0;right:0;height:68%;transition:all 0.5s ease;background:linear-gradient(180deg,rgba(0,229,255,0.2),rgba(0,184,212,0.4),rgba(0,151,167,0.55));border-radius:0 0 12px 12px}
+.customizer-label{position:absolute;top:26%;left:6%;right:6%;height:34%;background:rgba(10,22,40,0.95);border:1px solid rgba(178,235,242,0.3);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;gap:3px;box-shadow:0 4px 20px rgba(0,0,0,0.5);padding:4px;overflow:hidden}
+.customizer-label-logo{font-family:'Cormorant Garamond',serif;font-size:10px;font-weight:700;color:#fff;letter-spacing:2px}
+.customizer-label-tagline{font-size:4.5px;color:var(--premium);letter-spacing:1.5px}
+.customizer-label-tags{display:flex;gap:3px;margin-top:1px}
+.customizer-label-tag{font-size:4px;color:var(--text-muted);padding:1px 4px;border:0.5px solid rgba(178,235,242,0.2);border-radius:5px}
+.customizer-bottle-a-circle{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:45px;height:45px;border-radius:50%;z-index:5;border:2px solid rgba(255,255,255,0.4);box-shadow:0 0 18px rgba(0,184,212,0.4);background:linear-gradient(135deg,#0a1628,#0d1f35,#0a1628);display:flex;align-items:center;justify-content:center}
+.customizer-bottle-a-circle .customizer-a{font-family:'Playfair Display',serif;font-weight:900;font-size:28px;color:#4dd0e1;text-shadow:0 0 14px rgba(0,184,212,0.6);line-height:1}
+.customizer-controls{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-oval);padding:40px 35px;backdrop-filter:blur(10px)}
+.control-group{margin-bottom:22px}
+.control-label{color:var(--premium);font-weight:500;margin-bottom:10px;display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.control-input{width:100%;padding:14px 18px;background:rgba(10,22,40,0.8);border:1px solid var(--border-medium);border-radius:50px;color:#fff;font-size:14px;font-family:'Montserrat',sans-serif;transition:all var(--transition-fast)}
+.control-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 20px rgba(0,184,212,0.2)}
+.color-options{display:flex;gap:12px;flex-wrap:wrap}
+.color-dot{width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all var(--transition-bounce);position:relative}
+.color-dot:hover{transform:scale(1.12)}
+.color-dot.active{border-color:#fff;box-shadow:0 0 25px currentColor}
+.color-dot.active::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:16px}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1100px;margin:0 auto}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+.contact-info,.contact-form-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-oval);padding:45px 40px;backdrop-filter:blur(10px)}
+.contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+.contact-item-icon{font-size:22px;flex-shrink:0;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);border-radius:50%;border:1px solid rgba(255,255,255,0.1)}
+.contact-item-title{color:var(--premium);font-weight:600;font-size:13px;letter-spacing:1px;margin-bottom:4px}
+.contact-item-value{color:var(--text-secondary);font-size:13px;cursor:pointer;transition:color var(--transition-fast)}
+.contact-item-value:hover{color:var(--accent-bright)}
+.form-group{margin-bottom:20px}
+.form-label{color:var(--premium);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block}
+.form-input,.form-textarea,.form-select{width:100%;padding:14px 20px;background:rgba(10,22,40,0.8);border:1px solid var(--border-medium);border-radius:50px;color:#fff;font-size:14px;font-family:'Montserrat',sans-serif;transition:all var(--transition-fast)}
+.form-textarea{border-radius:30px;min-height:120px;resize:vertical}
+.form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 20px rgba(0,184,212,0.2)}
+.form-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 18px center;background-size:14px}
+.form-submit{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),#00838f);color:#fff;border:none;border-radius:50px;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all var(--transition-smooth);box-shadow:0 8px 30px rgba(0,184,212,0.3)}
+.form-submit:hover{box-shadow:0 12px 40px rgba(0,184,212,0.5)}
+.success-msg{display:none;background:rgba(0,200,100,0.1);border:1px solid rgba(0,200,100,0.3);color:#00e676;padding:16px;border-radius:50px;text-align:center;margin-top:16px;font-size:13px;letter-spacing:1px}
+
+.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.showcase-card{border-radius:var(--radius-oval);overflow:hidden;border:1px solid var(--border-subtle);transition:all var(--transition-smooth);aspect-ratio:1;cursor:pointer}
+.showcase-card:hover{border-color:var(--border-glow);box-shadow:var(--shadow-glow);transform:scale(1.03)}
+.showcase-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s ease}
+.showcase-card:hover img{transform:scale(1.1)}
+
+.cta-box{background:linear-gradient(135deg,rgba(0,184,212,0.08),rgba(212,168,83,0.06));border:1px solid var(--border-subtle);border-radius:var(--radius-oval);padding:80px 50px;text-align:center;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,184,212,0.04),transparent 60%);animation:rotate 30s linear infinite}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.stat-number{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;background:linear-gradient(180deg,#fff,var(--premium));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.about-oval{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-oval);padding:60px 50px;max-width:800px;margin:0 auto;text-align:center;backdrop-filter:blur(10px)}
+
+.spin-overlay{display:none;position:fixed;inset:0;background:rgba(6,13,26,0.97);z-index:10000;justify-content:center;align-items:center;flex-direction:column;backdrop-filter:blur(15px)}
+.spin-overlay.active{display:flex}
+.spin-title{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold-light);margin-bottom:8px}
+.spin-subtitle{color:var(--text-muted);font-size:12px;letter-spacing:3px;margin-bottom:30px}
+.spin-wheel-wrapper{position:relative;width:300px;height:300px;margin:0 auto}
+.spin-wheel{width:100%;height:100%;border-radius:50%;border:6px solid var(--gold);position:relative;transition:transform 5s cubic-bezier(0.17,0.67,0.12,0.99);box-shadow:0 0 60px rgba(212,168,83,0.4),inset 0 0 40px rgba(212,168,83,0.08);background:var(--bg-secondary)}
+.wheel-segment{position:absolute;width:50%;height:50%;transform-origin:100% 100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.5);letter-spacing:1px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.wheel-pointer{position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-size:40px;z-index:10;filter:drop-shadow(0 0 15px rgba(255,215,0,0.8))}
+.spin-btn{margin-top:30px;padding:18px 50px;background:linear-gradient(135deg,var(--gold),#b8963c);color:#1a1a1a;border:none;border-radius:50px;font-size:15px;font-weight:700;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 35px rgba(212,168,83,0.4);transition:all var(--transition-smooth);text-transform:uppercase}
+.spin-btn:disabled{opacity:0.5;cursor:not-allowed;animation:none}
+.spin-result{color:var(--gold-light);margin-top:20px;font-size:20px;font-family:'Playfair Display',serif;min-height:32px}
+.spin-close{background:transparent;border:1px solid rgba(255,255,255,0.3);color:#fff;padding:10px 28px;border-radius:50px;margin-top:16px;cursor:pointer;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:all var(--transition-fast)}
+.spin-claimed{text-align:center;color:var(--gold-light);font-family:'Playfair Display',serif;font-size:22px}
+
+footer{background:var(--bg-secondary);border-top:1px solid var(--border-subtle);padding:60px 30px 30px;text-align:center;position:relative;z-index:1}
+.footer-logo{margin-bottom:20px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.footer-logo-circle{width:50px;height:50px;border-radius:50%;border:2px solid var(--border-glow);box-shadow:var(--shadow-glow);margin-bottom:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1628,#0d1f35,#0a1628)}
+.footer-logo-circle .footer-a{font-family:'Playfair Display',serif;font-weight:900;font-size:32px;color:#4dd0e1;text-shadow:0 0 15px rgba(0,184,212,0.6);line-height:1}
+.footer-logo-main{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;letter-spacing:4px;background:linear-gradient(135deg,#fff,var(--premium));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-logo-sub{font-size:7px;letter-spacing:3px;color:var(--gold-light)}
+.footer-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.footer-links a{color:var(--text-muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:color var(--transition-fast)}
+.footer-links a:hover{color:#fff}
+.footer-bottom{color:var(--text-muted);font-size:11px;letter-spacing:1px}
+
+@media(max-width:768px){
+.nav-links{display:none}
+.mobile-menu-btn{display:flex}
+.hero-logo-text{font-size:28px;letter-spacing:4px}
+.hero-logo-container{padding:20px 30px;border-radius:60px}
+.hero-buttons{flex-direction:column;align-items:center}
+section{padding:70px 16px}
+.floating-bottles-container{gap:15px}
+.floating-bottle{width:60px;height:170px}
+.hero-logo-circle{width:50px;height:50px}
+.hero-logo-circle .hero-letter-a{font-size:32px}
+.product-card,.feature-card,.bottle-preview-box,.customizer-controls,.contact-info,.contact-form-box,.about-oval,.cta-box{border-radius:60px}
+}
+</style>
+</head>
+<body>
+<canvas id="particlesCanvas"></canvas>
+
+<div id="preloader"><div class="preloader-content"><div class="water-drop"></div><div class="preloader-logo">AQVIORA</div><div class="preloader-tagline">PURE BALANCE. PERFECT HYDRATION.</div></div></div>
+
+<div class="spin-overlay" id="spinOverlay">
+<div class="spin-container" id="spinContainer"><div class="spin-title">✦ Spin & Win ✦</div><div class="spin-subtitle">ONE SPIN PER CUSTOMER</div><div class="spin-wheel-wrapper"><div class="wheel-pointer">▼</div><div class="spin-wheel" id="spinWheel"><div class="wheel-segment" style="background:linear-gradient(135deg,#c8963e,#a67c2e);transform:rotate(0deg)"><span style="position:absolute;top:28%;right:18%">10% OFF</span></div><div class="wheel-segment" style="background:linear-gradient(135deg,#e8c96a,#c8a040);transform:rotate(72deg)"><span style="position:absolute;top:28%;right:18%">★ FREE</span></div><div class="wheel-segment" style="background:linear-gradient(135deg,#c8963e,#8e6b2a);transform:rotate(144deg)"><span style="position:absolute;top:28%;right:18%">20% OFF</span></div><div class="wheel-segment" style="background:linear-gradient(135deg,#e8c96a,#b8963c);transform:rotate(216deg)"><span style="position:absolute;top:28%;right:18%">15% OFF</span></div><div class="wheel-segment" style="background:linear-gradient(135deg,#c8963e,#a67c2e);transform:rotate(288deg)"><span style="position:absolute;top:28%;right:18%">25% OFF</span></div></div></div><button class="spin-btn" id="spinBtn" onclick="spinTheWheel()">🎯 SPIN NOW</button><div class="spin-result" id="spinResult"></div><button class="spin-close" onclick="closeSpinWheel()">Close</button></div>
+<div class="spin-claimed" id="spinClaimed" style="display:none">✨ You've already claimed your reward! ✨<br><button class="spin-close" style="margin-top:20px" onclick="closeSpinWheel()">Close</button></div>
+</div>
+
+<nav id="navbar"><div class="nav-container"><div class="nav-logo" onclick="navigateTo('home')"><div class="nav-logo-icon"><span class="nav-letter-a">A</span></div><div class="nav-logo-text"><div class="nav-logo-main">AQVIORA</div><div class="nav-logo-sub">PURE BALANCE</div></div></div><ul class="nav-links"><li><a class="nav-link active-link" onclick="navigateTo('home')">Home</a></li><li><a class="nav-link" onclick="navigateTo('products')">Products</a></li><li><a class="nav-link" onclick="navigateTo('customize')">Customize</a></li><li><a class="nav-link" onclick="navigateTo('about')">About</a></li><li><a class="nav-link" onclick="navigateTo('contact')">Contact</a></li><li><a class="nav-spin-btn" onclick="openSpinWheel()">✦ Spin & Win</a></li><li><a class="nav-cta" onclick="navigateTo('contact')">Get Quote</a></li></ul><button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a onclick="navigateTo('home');toggleMobileMenu()">Home</a><a onclick="navigateTo('products');toggleMobileMenu()">Products</a><a onclick="navigateTo('customize');toggleMobileMenu()">Customize</a><a onclick="navigateTo('about');toggleMobileMenu()">About</a><a onclick="navigateTo('contact');toggleMobileMenu()">Contact</a><a onclick="openSpinWheel();toggleMobileMenu()">✦ Spin & Win</a></div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+<section id="hero"><div class="hero-content"><div class="hero-badge">✦ India's Premium Water Brand ✦</div>
+<div class="floating-bottles-container">
+<div class="floating-bottle-wrapper left" onclick="navigateTo('products')" title="Click to view Products">
+<div class="floating-bottle"><div class="floating-bottle-cap"></div><div class="floating-bottle-body"><div class="floating-bottle-water"></div><div class="floating-bottle-label"><div class="floating-bottle-logo-circle"><span class="bottle-letter-a">A</span></div><div class="floating-bottle-brand">AQVIORA</div><div class="floating-bottle-tagline1">PURE BALANCE.</div><div class="floating-bottle-tagline2">PERFECT HYDRATION.</div><div class="floating-bottle-tags"><span class="floating-bottle-tag">PURE</span><span class="floating-bottle-tag">NATURAL</span><span class="floating-bottle-tag">PREMIUM</span></div></div><div class="floating-bottle-shine"></div><div class="floating-bottle-bottom-a"><span class="bottle-a-small">A</span></div></div></div>
+</div>
+<div class="hero-logo-container"><div class="hero-logo-circle"><span class="hero-letter-a">A</span></div><div class="hero-logo-text">AQVIORA</div><div class="hero-logo-divider"></div><div class="hero-logo-tagline">PURE BALANCE. PERFECT HYDRATION.</div></div>
+<div class="floating-bottle-wrapper right" onclick="navigateTo('products')" title="Click to view Products">
+<div class="floating-bottle"><div class="floating-bottle-cap"></div><div class="floating-bottle-body"><div class="floating-bottle-water"></div><div class="floating-bottle-label"><div class="floating-bottle-logo-circle"><span class="bottle-letter-a">A</span></div><div class="floating-bottle-brand">AQVIORA</div><div class="floating-bottle-tagline1">PURE BALANCE.</div><div class="floating-bottle-tagline2">PERFECT HYDRATION.</div><div class="floating-bottle-tags"><span class="floating-bottle-tag">PURE</span><span class="floating-bottle-tag">NATURAL</span><span class="floating-bottle-tag">PREMIUM</span></div></div><div class="floating-bottle-shine"></div><div class="floating-bottle-bottom-a"><span class="bottle-a-small">A</span></div></div></div>
+</div>
+</div>
+<h1 class="hero-title">Aqviora</h1><p class="hero-subtitle">PURE BALANCE · PERFECT HYDRATION</p>
+<div class="hero-buttons"><a onclick="navigateTo('contact')" class="btn btn-primary">Get Custom Quote</a><a onclick="navigateTo('products')" class="btn btn-outline">Explore Products</a><a class="btn btn-gold" onclick="openSpinWheel()">✦ Spin & Win</a></div>
+</div></section>
+
+<section><div class="container"><div class="section-header"><div class="section-badge">✦ Our Solutions</div><h2 class="section-title">Custom <span>Bottle</span> Solutions</h2><p class="section-subtitle">Premium hydration tailored for every industry</p></div><div class="products-grid"><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=300&fit=crop" alt="Healthcare" onerror="this.style.display='none'"></div><h3 class="product-card-title">Healthcare</h3><p class="product-card-desc">Medical-grade purity for hospitals</p><ul class="product-card-features"><li>Sterilized packaging</li><li>Custom branding</li><li>Tamper-proof seals</li></ul><p class="product-card-price">From ₹12/bottle</p><button class="product-card-btn">Get Quote →</button></div><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=400&h=300&fit=crop" alt="Restaurant" onerror="this.style.display='none'"></div><h3 class="product-card-title">Cafés & Restaurants</h3><p class="product-card-desc">Branded table water for dining</p><ul class="product-card-features"><li>Elegant glass-finish</li><li>Logo printing</li><li>Custom shapes</li></ul><p class="product-card-price">From ₹15/bottle</p><button class="product-card-btn">Get Quote →</button></div><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop" alt="Hotel" onerror="this.style.display='none'"></div><h3 class="product-card-title">Hotels & Resorts</h3><p class="product-card-desc">Luxury hydration for hospitality</p><ul class="product-card-features"><li>Gold foil labels</li><li>Premium packaging</li><li>VIP delivery</li></ul><p class="product-card-price">From ₹20/bottle</p><button class="product-card-btn">Get Quote →</button></div><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=400&h=300&fit=crop" alt="Events" onerror="this.style.display='none'"></div><h3 class="product-card-title">Events & Weddings</h3><p class="product-card-desc">Personalized bottles for occasions</p><ul class="product-card-features"><li>Event designs</li><li>Photo-quality print</li><li>Quick turnaround</li></ul><p class="product-card-price">From ₹10/bottle</p><button class="product-card-btn">Get Quote →</button></div></div></div></section>
+
+<section><div class="container"><div class="section-header"><div class="section-badge">✦ Why Choose Us</div><h2 class="section-title">The <span>AQVIORA</span> Standard</h2><p class="section-subtitle">Uncompromising quality and reliable delivery</p></div><div class="features-grid"><div class="feature-card"><span class="feature-icon">💧</span><h3 class="feature-card-title">Ultra-Pure</h3><p class="feature-card-desc">10-stage filtration for pristine taste</p></div><div class="feature-card"><span class="feature-icon">🎨</span><h3 class="feature-card-title">Full Customization</h3><p class="feature-card-desc">Complete control over designs</p></div><div class="feature-card"><span class="feature-icon">🚚</span><h3 class="feature-card-title">Express Delivery</h3><p class="feature-card-desc">Nationwide within 48 hours</p></div><div class="feature-card"><span class="feature-icon">✨</span><h3 class="feature-card-title">Premium Quality</h3><p class="feature-card-desc">ISO-certified facility</p></div><div class="feature-card"><span class="feature-icon">🔒</span><h3 class="feature-card-title">Safety Assured</h3><p class="feature-card-desc">Medical-grade packaging</p></div><div class="feature-card"><span class="feature-icon">♻️</span><h3 class="feature-card-title">Eco-Conscious</h3><p class="feature-card-desc">100% recyclable materials</p></div></div></div></section>
+
+<section><div class="container"><div class="section-header"><div class="section-badge">✦ Gallery</div><h2 class="section-title">Crafted <span>Excellence</span></h2></div><div class="showcase-grid"><div class="showcase-card"><img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&h=400&fit=crop" alt="Bottle" onerror="this.style.display='none'"></div><div class="showcase-card"><img src="https://images.unsplash.com/photo-1600275669289-4c8b3a8c8a8c?w=400&h=400&fit=crop" alt="Production" onerror="this.style.display='none'"></div><div class="showcase-card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=400&fit=crop" alt="Pack" onerror="this.style.display='none'"></div><div class="showcase-card"><img src="https://images.unsplash.com/photo-1523362628745-9929b2cca0a0?w=400&h=400&fit=crop" alt="Drop" onerror="this.style.display='none'"></div></div></div></section>
+
+<section><div class="container"><div class="cta-box"><div class="cta-content" style="position:relative;z-index:1"><h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:#fff;margin-bottom:16px">Elevate Your Brand Today</h2><p style="color:var(--text-muted);font-size:17px">Join 500+ premium businesses trusting AQVIORA</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:30px;margin:40px 0"><div><div class="stat-number">500+</div><div style="color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px">Clients</div></div><div><div class="stat-number">50M+</div><div style="color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px">Bottles</div></div><div><div class="stat-number">98%</div><div style="color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px">Satisfaction</div></div></div><a onclick="navigateTo('contact')" class="btn btn-primary" style="font-size:15px;padding:18px 50px">Get Started Today</a></div></div></div></section>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div class="page" id="page-products"><section style="padding-top:140px"><div class="container"><div class="section-header"><div class="section-badge">✦ Products</div><h2 class="section-title">Our <span>Collection</span></h2></div><div class="products-grid"><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&h=300&fit=crop" alt="500ml" onerror="this.style.display='none'"></div><h3 class="product-card-title">Premium 500ml</h3><p class="product-card-desc">Ideal for restaurants and cafés</p><p class="product-card-price">₹12/bottle</p><button class="product-card-btn">Order Now →</button></div><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1600275669289-4c8b3a8c8a8c?w=400&h=300&fit=crop" alt="750ml" onerror="this.style.display='none'"></div><h3 class="product-card-title">Luxury 750ml</h3><p class="product-card-desc">For five-star hotels and events</p><p class="product-card-price">₹20/bottle</p><button class="product-card-btn">Order Now →</button></div><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop" alt="1L" onerror="this.style.display='none'"></div><h3 class="product-card-title">Bulk 1 Litre</h3><p class="product-card-desc">For conferences and corporate events</p><p class="product-card-price">₹15/bottle</p><button class="product-card-btn">Order Now →</button></div><div class="product-card" onclick="navigateTo('contact')"><div class="product-card-image"><img src="https://images.unsplash.com/photo-1523362628745-9929b2cca0a0?w=400&h=300&fit=crop" alt="Custom" onerror="this.style.display='none'"></div><h3 class="product-card-title">Custom Shape</h3><p class="product-card-desc">Unique designs for your brand</p><p class="product-card-price">Contact for pricing</p><button class="product-card-btn">Inquire →</button></div></div></div></section></div>
+
+<!-- CUSTOMIZE PAGE - FULLY FIXED -->
+<div class="page" id="page-customize">
+<section style="padding-top:140px">
+<div class="container">
+<div class="section-header">
+<div class="section-badge">✦ Live Preview</div>
+<h2 class="section-title">Design <span>Your</span> Bottle</h2>
+</div>
+<div class="customizer-grid">
+<div class="bottle-preview-box">
+<div class="customizer-bottle">
+<div class="customizer-cap" id="customCap"></div>
+<div class="customizer-bottle-body">
+<div class="customizer-water" id="customWater"></div>
+<div class="customizer-label">
+<div class="customizer-label-logo" id="customBrand">AQVIORA</div>
+<div class="customizer-label-tagline" id="customTagline">PURE BALANCE</div>
+<div class="customizer-label-tags">
+<span class="customizer-label-tag">PURE</span>
+<span class="customizer-label-tag">NATURAL</span>
+<span class="customizer-label-tag">PREMIUM</span>
+</div>
+</div>
+<div class="customizer-bottle-a-circle">
+<span class="customizer-a">A</span>
+</div>
+</div>
+</div>
+</div>
+<div class="customizer-controls">
+<div class="control-group">
+<label class="control-label">Brand Name</label>
+<input type="text" class="control-input" id="brandInput" value="AQVIORA" oninput="updateCustomizer()">
+</div>
+<div class="control-group">
+<label class="control-label">Tagline</label>
+<input type="text" class="control-input" id="taglineInput" value="PURE BALANCE" oninput="updateCustomizer()">
+</div>
+<div class="control-group">
+<label class="control-label">Accent Color</label>
+<div class="color-options">
+<span class="color-dot active" style="background:#4dd0e1" onclick="pickColor('#4dd0e1',this)"></span>
+<span class="color-dot" style="background:#b2ebf2" onclick="pickColor('#b2ebf2',this)"></span>
+<span class="color-dot" style="background:#00b8d4" onclick="pickColor('#00b8d4',this)"></span>
+<span class="color-dot" style="background:#00838f" onclick="pickColor('#00838f',this)"></span>
+<span class="color-dot" style="background:#d4a853" onclick="pickColor('#d4a853',this)"></span>
+</div>
+</div>
+<button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="navigateTo('contact')">Get Quote →</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about"><section style="padding-top:140px"><div class="container"><div class="section-header"><div class="section-badge">✦ Our Story</div><h2 class="section-title">About <span>AQVIORA</span></h2></div><div class="about-oval"><div style="margin-bottom:30px"><div class="hero-logo-circle" style="margin:0 auto 20px;width:70px;height:70px"><span class="hero-letter-a" style="font-size:44px">A</span></div><div style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;letter-spacing:6px;background:linear-gradient(180deg,#fff,#b2ebf2,#4dd0e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">AQVIORA</div><div style="font-size:10px;letter-spacing:4px;color:var(--gold-light)">PURE BALANCE. PERFECT HYDRATION.</div></div><p style="font-size:17px;margin-bottom:24px;color:var(--text-secondary)">Founded with a singular vision — to transform hydration into an elegant branding opportunity — AQVIORA delivers premium packaged drinking water with fully customizable labels, bottles, and packaging.</p><p style="margin-bottom:24px;color:var(--text-secondary)">Our ISO-certified facility employs a meticulous 10-stage purification process, ensuring the purest water while our in-house design team crafts stunning, bespoke labels that elevate your brand's identity.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:30px;max-width:500px;margin:40px auto"><div><div class="stat-number">2019</div><div style="color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px">Founded</div></div><div><div class="stat-number">500+</div><div style="color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px">Clients</div></div><div><div class="stat-number">50M+</div><div style="color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px">Bottles</div></div></div></div></div></section></div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact"><section style="padding-top:140px"><div class="container"><div class="section-header"><div class="section-badge">✦ Get In Touch</div><h2 class="section-title">Contact <span>Us</span></h2></div><div class="contact-grid"><div class="contact-info"><div class="contact-item"><div class="contact-item-icon">📞</div><div><div class="contact-item-title">Call / WhatsApp</div><div class="contact-item-value" onclick="window.location.href='tel:+917037402349'">+91 70374 02349</div></div></div><div class="contact-item"><div class="contact-item-icon">✉️</div><div><div class="contact-item-title">Email</div><div class="contact-item-value" onclick="window.location.href='mailto:rameshwarmishra1049@gmail.com'">rameshwarmishra1049@gmail.com</div></div></div><div class="contact-item"><div class="contact-item-icon">📍</div><div><div class="contact-item-title">Visit Us</div><div class="contact-item-value">123 Industrial Area, Mumbai - 400001</div></div></div><div class="contact-item"><div class="contact-item-icon">⏰</div><div><div class="contact-item-title">Response Time</div><div class="contact-item-value">Within 24 hours</div></div></div></div><div class="contact-form-box"><form id="contactForm" onsubmit="return sendInquiry(event)"><div class="form-group"><label class="form-label">Your Name *</label><input type="text" id="inqName" class="form-input" placeholder="Enter your full name" required></div><div class="form-group"><label class="form-label">Company Name</label><input type="text" id="inqCompany" class="form-input" placeholder="Your company or brand name"></div><div class="form-group"><label class="form-label">Email Address *</label><input type="email" id="inqEmail" class="form-input" placeholder="your@email.com" required></div><div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" id="inqPhone" class="form-input" placeholder="+91 Your number" required></div><div class="form-group"><label class="form-label">Bottle Quantity</label><select id="inqQuantity" class="form-select"><option>Select quantity...</option><option>100-500 bottles</option><option>500-2,000 bottles</option><option>2,000-5,000 bottles</option><option>5,000-10,000 bottles</option><option>10,000+ bottles</option></select></div><div class="form-group"><label class="form-label">Message</label><textarea id="inqMessage" class="form-textarea" placeholder="Tell us about your requirements..."></textarea></div><button type="submit" class="form-submit">Send Inquiry ✉️</button><div class="success-msg" id="successMsg">✅ Inquiry sent! We'll contact you within 24 hours.</div></form></div></div></div></section></div>
+
+<footer><div class="footer-logo"><div class="footer-logo-circle"><span class="footer-a">A</span></div><div class="footer-logo-main">AQVIORA</div><div class="footer-logo-sub">PURE BALANCE. PERFECT HYDRATION.</div></div><div class="footer-links"><a onclick="navigateTo('home')">Home</a><a onclick="navigateTo('products')">Products</a><a onclick="navigateTo('customize')">Customize</a><a onclick="navigateTo('about')">About</a><a onclick="navigateTo('contact')">Contact</a></div><p class="footer-bottom">© 2024 AQVIORA. Pure Balance. Perfect Hydration.</p></footer>
+
+<script>
+const canvas=document.getElementById('particlesCanvas'),ctx=canvas.getContext('2d');
+let particles=[],time=0;
+function rc(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}rc();window.addEventListener('resize',rc);
+class P{constructor(){this.reset()}reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.s=Math.random()*2+0.5;this.sx=(Math.random()-0.5)*0.3;this.sy=(Math.random()-0.5)*0.3-0.2;this.o=Math.random()*0.3+0.05;this.ts=Math.random()*0.02+0.01;this.to=Math.random()*Math.PI*2}u(t){this.x+=this.sx;this.y+=this.sy;if(this.y<-10||this.x<-10||this.x>canvas.width+10){this.reset();this.y=canvas.height+10}if(this.y>canvas.height+10){this.reset();this.y=-10}}d(t){let tw=this.o+Math.sin(t*this.ts+this.to)*0.08;ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(77,208,225,${Math.max(0,Math.min(1,tw))})`;ctx.fill()}}
+for(let i=0;i<100;i++)particles.push(new P());
+function anim(){ctx.clearRect(0,0,canvas.width,canvas.height);time++;particles.forEach(p=>{p.u(time);p.d(time)});for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){let dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(77,208,225,${0.03*(1-d/100)})`;ctx.lineWidth=0.5;ctx.stroke()}}}requestAnimationFrame(anim)}anim();
+
+let hasSpun=false,currentPage='home',selectedAccentColor='#4dd0e1';
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('hidden')},3000)});
+function navigateTo(n){currentPage=n;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let pg=document.getElementById('page-'+n);if(pg){pg.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active-link'));let nl=document.querySelectorAll('.nav-link'),pi=['home','products','customize','about','contact'].indexOf(n);if(pi>=0&&pi<nl.length)nl[pi].classList.add('active-link');document.getElementById('mobileMenu').classList.remove('active')}
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('active')}
+window.addEventListener('scroll',()=>{let n=document.getElementById('navbar');if(window.scrollY>50)n.classList.add('scrolled');else n.classList.remove('scrolled')});
+function openSpinWheel(){let o=document.getElementById('spinOverlay');if(hasSpun){document.getElementById('spinContainer').style.display='none';document.getElementById('spinClaimed').style.display='block'}else{document.getElementById('spinContainer').style.display='block';document.getElementById('spinClaimed').style.display='none';document.getElementById('spinResult').textContent='';document.getElementById('spinWheel').style.transform='rotate(0deg)';document.getElementById('spinBtn').disabled=false}o.classList.add('active')}
+function closeSpinWheel(){document.getElementById('spinOverlay').classList.remove('active')}
+function spinTheWheel(){if(hasSpun)return;hasSpun=true;let w=document.getElementById('spinWheel'),b=document.getElementById('spinBtn'),r=document.getElementById('spinResult');b.disabled=true;let p=['10% OFF','FREE BOTTLE! 🎉','20% OFF','15% OFF','25% OFF'],s=6+Math.floor(Math.random()*5),ed=Math.floor(Math.random()*360),tr=s*360+ed;w.style.transform=`rotate(${tr}deg)`;setTimeout(()=>{let nd=ed%360,si=Math.floor(nd/72)%5,pr=p[si];r.textContent=`🎊 You won: ${pr}!`;setTimeout(()=>{document.getElementById('spinContainer').style.display='none';document.getElementById('spinClaimed').style.display='block'},3000)},5200)}
+function updateCustomizer(){let b=document.getElementById('customBrand'),t=document.getElementById('customTagline');if(b)b.textContent=document.getElementById('brandInput')?.value||'AQVIORA';if(t)t.textContent=document.getElementById('taglineInput')?.value||'PURE BALANCE'}
+function pickColor(c,e){selectedAccentColor=c;document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));e.classList.add('active');let w=document.getElementById('customWater'),cp=document.getElementById('customCap');if(w)w.style.background=`linear-gradient(180deg,${c}18 0%,${c}38 50%,${c}55 100%)`;if(cp)cp.style.background=`linear-gradient(180deg,${c},#00838f)`}
+setTimeout(()=>{updateCustomizer();let ad=document.querySelector('.color-dot.active')||document.querySelector('.color-dot');if(ad)pickColor('#4dd0e1',ad)},100);
+function sendInquiry(e){e.preventDefault();let n=document.getElementById('inqName').value.trim(),c=document.getElementById('inqCompany').value.trim()||'Not provided',em=document.getElementById('inqEmail').value.trim(),ph=document.getElementById('inqPhone').value.trim(),q=document.getElementById('inqQuantity').value,m=document.getElementById('inqMessage').value.trim()||'No message';if(!n||!em||!ph){alert('Please fill in all required fields.');return false}let YE='rameshwarmishra1049@gmail.com',YP='917037402349',es='🔔 New AQV-IORA Inquiry from '+n,eb=`NEW INQUIRY - AQV-IORA\n========================\n\n👤 Name: ${n}\n🏢 Company: ${c}\n📧 Email: ${em}\n📞 Phone: ${ph}\n📦 Quantity: ${q}\n\n💬 Message:\n${m}`,wm=`*🔔 NEW AQV-IORA INQUIRY*\n\n👤 *Name:* ${n}\n🏢 *Company:* ${c}\n📧 *Email:* ${em}\n📞 *Phone:* ${ph}\n📦 *Quantity:* ${q}\n\n💬 *Message:* ${m}`,ml='mailto:'+YE+'?subject='+encodeURIComponent(es)+'&body='+encodeURIComponent(eb),wl='https://wa.me/'+YP+'?text='+encodeURIComponent(wm),sg=document.getElementById('successMsg');sg.style.display='block';window.location.href=ml;setTimeout(function(){window.open(wl,'_blank')},800);document.getElementById('contactForm').reset();setTimeout(function(){sg.style.display='none'},10000);return false}
+console.log('%c💧 AQVIORA %cPure Balance. Perfect Hydration.','font-size:24px;font-family:serif;color:#4dd0e1;','font-size:12px;color:#d4a853;');
+</script>
+</body>
+</html>
